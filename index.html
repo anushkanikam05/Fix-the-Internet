@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fix The Internet — a broken digital world</title>
+<meta name="description" content="A glitch-cyber, interactive cinematic experience. Repair a collapsing system step by step." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Global FX layers -->
+<div class="scanlines"></div>
+<div class="static-noise"></div>
+<div class="vignette"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- HUD -->
+<header class="hud">
+  <div class="hud-left">
+    <span class="dot"></span>
+    <span id="sysLabel">SYSTEM: CRITICAL</span>
+  </div>
+  <div class="hud-center">
+    <div class="bar"><div class="bar-fill" id="stabilityBar"></div></div>
+    <span id="stabilityText">STABILITY 0%</span>
+  </div>
+  <div class="hud-right">
+    <span id="stageLabel">STAGE 0 / 5</span>
+  </div>
+</header>
+
+<!-- Narrator -->
+<div class="narrator" id="narrator">
+  <span class="prompt">&gt;</span><span id="narratorText"></span><span class="caret">▌</span>
+</div>
+
+<!-- Stage container -->
+<main id="stage" class="stage stage-0">
+
+  <!-- Stage 0: Boot / Broken intro -->
+  <section class="screen" data-screen="0">
+    <h1 class="glitch" data-text="THE INTERNET IS BROKEN">THE INTERNET IS BROKEN</h1>
+    <p class="sub">click anything to begin repairs</p>
+    <button class="btn" id="bootBtn">BOOT SYSTEM</button>
+    <div class="error-stack" id="errorStack"></div>
+  </section>
+
+  <!-- Stage 1: Drag broken UI pieces back into place -->
+  <section class="screen hidden" data-screen="1">
+    <h2>STAGE 1 — REASSEMBLE THE LAYOUT</h2>
+    <p class="sub">drag pieces into their slots</p>
+    <div class="repair-grid">
+      <div class="slot" data-slot="logo">LOGO</div>
+      <div class="slot" data-slot="nav">NAV</div>
+      <div class="slot" data-slot="hero">HERO</div>
+      <div class="slot" data-slot="cta">CTA</div>
+    </div>
+    <div class="pieces" id="pieces">
+      <div class="piece" draggable="true" data-piece="cta" style="top:60%;left:10%">CTA</div>
+      <div class="piece" draggable="true" data-piece="hero" style="top:70%;left:40%">HERO</div>
+      <div class="piece" draggable="true" data-piece="logo" style="top:80%;left:70%">LOGO</div>
+      <div class="piece" draggable="true" data-piece="nav" style="top:65%;left:85%">NAV</div>
+    </div>
+  </section>
+
+  <!-- Stage 2: Find hidden repair nodes -->
+  <section class="screen hidden" data-screen="2">
+    <h2>STAGE 2 — FIND HIDDEN REPAIR NODES</h2>
+    <p class="sub">5 broken pixels are hiding. find them all.</p>
+    <div class="node-field" id="nodeField"></div>
+    <div class="counter">NODES: <span id="nodeCount">0</span> / 5</div>
+  </section>
+
+  <!-- Stage 3: Decode -->
+  <section class="screen hidden" data-screen="3">
+    <h2>STAGE 3 — DECODE THE SIGNAL</h2>
+    <p class="sub">type the word the static is hiding</p>
+    <div class="cipher" id="cipher">█ █ █ █ █</div>
+    <input id="cipherInput" class="cipher-input" maxlength="6" autocomplete="off" placeholder="..." />
+    <p class="hint" id="cipherHint">hint: what you're trying to do</p>
+  </section>
+
+  <!-- Stage 4: Memory fragments -->
+  <section class="screen hidden" data-screen="4">
+    <h2>STAGE 4 — COLLECT MEMORY FRAGMENTS</h2>
+    <p class="sub">click each fragment to remember</p>
+    <div class="fragments" id="fragments"></div>
+  </section>
+
+  <!-- Stage 5: Stable -->
+  <section class="screen hidden" data-screen="5">
+    <h1 class="title-final">the internet is breathing again.</h1>
+    <p class="sub-final">thank you for fixing it.</p>
+    <button class="btn ghost" id="restartBtn">restart the chaos</button>
+  </section>
+
+</main>
+
+<!-- Hidden debug console (5 wrong clicks unlocks) -->
+<div class="debug hidden" id="debug">
+  <div class="debug-bar">DEBUG CONSOLE — try: <em>patch reality</em>, <em>stabilize</em>, <em>skip</em></div>
+  <input id="debugInput" placeholder="> _" autocomplete="off" />
+  <div id="debugLog"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
